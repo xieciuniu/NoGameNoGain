@@ -175,7 +175,7 @@ private struct EffortSection: View {
 extension TrainingStatsMath.SessionInput {
     init(_ session: WorkoutSession) {
         self.init(
-            workoutName: session.workout.name,
+            workoutName: session.title,
             endTime: session.endTime,
             duration: session.duration,
             effort: session.effort,

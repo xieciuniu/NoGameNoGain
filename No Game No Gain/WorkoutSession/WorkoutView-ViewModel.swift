@@ -36,6 +36,7 @@ extension WorkoutView {
         var exercise: Exercise = Exercise(name: "", order: 5)
         private(set) var totalVolume: Double = 0
         private(set) var completedSets: Int = 0
+        private var acceptedWatchRequestIDs: Set<String> = []
         
         @Published var exerciseNotes: String = ""
         
@@ -188,6 +189,60 @@ extension WorkoutView {
             }
 
             currentSet += 1
+        }
+
+        /// The set the Watch should show. On-screen weight and reps win when they belong to this set.
+        func watchPlan() -> WatchPlannedSet? {
+            guard let stored = WatchSetLog.plan(for: workoutSession) else { return nil }
+            guard stored.exerciseName == exerciseName, stored.setNumber == currentSet + 1 else {
+                return stored
+            }
+            return WatchPlannedSet(
+                exerciseName: exerciseName,
+                weight: currentWeightUnset ? 0 : currentWeight,
+                reps: currentReps,
+                setNumber: currentSet + 1,
+                weightUnset: currentWeightUnset,
+                restTime: restTime
+            )
+        }
+
+        /// Logs one done set the way the Done button does. A repeated request logs nothing.
+        func confirmPlannedSetFromWatch(_ request: WatchSetRequest) -> WatchPlannedSet? {
+            guard acceptedWatchRequestIDs.insert(request.id).inserted else {
+                return watchPlan()
+            }
+            guard let current = WatchSetLog.plan(for: workoutSession) else { return nil }
+            guard current.exerciseName == request.exerciseName, current.setNumber == request.setNumber else {
+                return watchPlan()
+            }
+            let alreadyLogged = workoutSession.doneSets.contains {
+                $0.exerciseName == request.exerciseName && $0.numberOfSet == request.setNumber
+            }
+            guard !alreadyLogged else { return watchPlan() }
+            showExercise(named: current.exerciseName)
+            currentWeightUnset = request.weightUnset
+            currentWeight = request.weightUnset ? 0 : request.weight
+            currentReps = request.reps
+            setComplete(isDone: true, restTime: restTime)
+            if let next = WatchSetLog.plan(for: workoutSession), next.exerciseName != exerciseName {
+                showExercise(named: next.exerciseName)
+            } else {
+                setWeightRepsSet()
+            }
+            saveSession()
+            return watchPlan()
+        }
+
+        private func showExercise(named name: String) {
+            guard let index = sortedExercises.firstIndex(where: { $0.name == name }) else { return }
+            currentExercise = index
+            workoutSession.currentExerciseIndex = index
+            exerciseName = sortedExercises[index].name
+            exercise = sortedExercises[index]
+            exerciseNotes = exercise.exerciseNote
+            restTime = exercise.restTime
+            setWeightRepsSet()
         }
         
         func percentOfDoneSets() -> Double {

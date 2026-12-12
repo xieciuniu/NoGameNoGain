@@ -61,6 +61,17 @@ final class WatchPhoneLink: NSObject, WCSessionDelegate {
         session.sendMessage(message, replyHandler: nil, errorHandler: nil)
     }
 
+    func sendSetConfirm(workoutID: String, request: [String: Any]) {
+        guard WCSession.isSupported() else { return }
+        let session = WCSession.default
+        guard session.activationState == .activated else { return }
+        var message = request
+        message["kind"] = "confirmSet"
+        message["id"] = workoutID
+        guard session.isReachable else { return }
+        session.sendMessage(message, replyHandler: nil, errorHandler: nil)
+    }
+
     nonisolated func session(
         _ session: WCSession,
         activationDidCompleteWith activationState: WCSessionActivationState,

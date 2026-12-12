@@ -7,6 +7,10 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		A5F5C0DE2F4E560100B1F502 /* GoalProgress.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5F5C0DE2F4E560100B1F501 /* GoalProgress.swift */; };
+		A6F6C0DE2F4E561100C2B702 /* ChallengeCycle.swift in Sources */ = {isa = PBXBuildFile; fileRef = A6F6C0DE2F4E561100C2B701 /* ChallengeCycle.swift */; };
+		B1C4E8A12F6A100100D4E102 /* ActivityGoals.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1C4E8A12F6A100100D4E101 /* ActivityGoals.swift */; };
+		B1C4E8A12F6A100100D4E104 /* ActivityDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1C4E8A12F6A100100D4E103 /* ActivityDetailView.swift */; };
 		DB0469D42CD606EC0082CCF8 /* LevelRanks.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB0469D32CD606EC0082CCF8 /* LevelRanks.swift */; };
 		DB05B5E42CBA93DA001D6465 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB05B5E32CBA93DA001D6465 /* SceneDelegate.swift */; };
 		DB0938E72C98352700BC3505 /* Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB0938E62C98352700BC3505 /* Extension.swift */; };
@@ -31,10 +35,6 @@
 		DB97BC062C75B85D007970CD /* WorkoutView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB97BC052C75B85D007970CD /* WorkoutView.swift */; };
 		DBA0677E2CB97250001B76FD /* StopwatchView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DBA0677D2CB97250001B76FD /* StopwatchView.swift */; };
 		DBA8624E2CC3D52B0052E651 /* UserAccount.swift in Sources */ = {isa = PBXBuildFile; fileRef = DBA8624D2CC3D52B0052E651 /* UserAccount.swift */; };
-		A5F5C0DE2F4E560100B1F502 /* GoalProgress.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5F5C0DE2F4E560100B1F501 /* GoalProgress.swift */; };
-		A6F6C0DE2F4E561100C2B702 /* ChallengeCycle.swift in Sources */ = {isa = PBXBuildFile; fileRef = A6F6C0DE2F4E561100C2B701 /* ChallengeCycle.swift */; };
-		B1C4E8A12F6A100100D4E102 /* ActivityGoals.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1C4E8A12F6A100100D4E101 /* ActivityGoals.swift */; };
-		B1C4E8A12F6A100100D4E104 /* ActivityDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1C4E8A12F6A100100D4E103 /* ActivityDetailView.swift */; };
 		DBAF8A7E2D292F7E00D5ED67 /* CircularProgressView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DBAF8A7D2D292F7E00D5ED67 /* CircularProgressView.swift */; };
 		DBCEE1AC2C9B15C400808BC0 /* WorkoutCreator.swift in Sources */ = {isa = PBXBuildFile; fileRef = DBCEE1AB2C9B15C400808BC0 /* WorkoutCreator.swift */; };
 		DBCEE1AE2C9B15FE00808BC0 /* WorkoutSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = DBCEE1AD2C9B15FE00808BC0 /* WorkoutSession.swift */; };
@@ -42,8 +42,6 @@
 		DBD1E8282C9C221800D419C6 /* WorkoutHistory.swift in Sources */ = {isa = PBXBuildFile; fileRef = DBD1E8272C9C221800D419C6 /* WorkoutHistory.swift */; };
 		DBD1E82D2C9C23E200D419C6 /* MyWorkoutsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DBD1E82C2C9C23E200D419C6 /* MyWorkoutsView.swift */; };
 		DBD1E82F2C9C284B00D419C6 /* CreateWorkoutView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DBD1E82E2C9C284B00D419C6 /* CreateWorkoutView.swift */; };
-		F10A7C012F6B110100A1C102 /* WorkoutTemplates.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10A7C012F6B110100A1C101 /* WorkoutTemplates.swift */; };
-		F10A7C012F6B110100A1C104 /* TemplateOnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10A7C012F6B110100A1C103 /* TemplateOnboardingView.swift */; };
 		DBD1E8312C9C285B00D419C6 /* CreateExerciseView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DBD1E8302C9C285B00D419C6 /* CreateExerciseView.swift */; };
 		DBD4FE6A2D3F783F0082EECE /* LastWorkoutAndStatsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DBD4FE692D3F783F0082EECE /* LastWorkoutAndStatsView.swift */; };
 		DBD70C4B2D744D9E000955EC /* ExperienceSystem.swift in Sources */ = {isa = PBXBuildFile; fileRef = DBD70C4A2D744D9E000955EC /* ExperienceSystem.swift */; };
@@ -59,6 +57,12 @@
 		E7C41C222F4E530100A1D802 /* PhoneWorkoutSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = E7C41C212F4E530100A1D801 /* PhoneWorkoutSession.swift */; };
 		E7C41D022F4E540100A1E002 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E7C41D012F4E540100A1E001 /* SettingsView.swift */; };
 		E7C41E022F4E550100A1E102 /* WorkoutSummary.swift in Sources */ = {isa = PBXBuildFile; fileRef = E7C41E012F4E550100A1E101 /* WorkoutSummary.swift */; };
+		F10A7C012F6B110100A1C102 /* WorkoutTemplates.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10A7C012F6B110100A1C101 /* WorkoutTemplates.swift */; };
+		F10A7C012F6B110100A1C104 /* TemplateOnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10A7C012F6B110100A1C103 /* TemplateOnboardingView.swift */; };
+		F11A00022F6C100100B1B102 /* WatchSetLog.swift in Sources */ = {isa = PBXBuildFile; fileRef = F11A00012F6C100100B1B101 /* WatchSetLog.swift */; };
+		F13A00022F6C100100B1A102 /* No Game No Gain Lock Screen.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = F13A00012F6C100100B1A101 /* No Game No Gain Lock Screen.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		F13A00042F6C100100B1A104 /* WorkoutActivityAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = F13A00032F6C100100B1A103 /* WorkoutActivityAttributes.swift */; };
+		F13A00072F6C100100B1A107 /* LockScreenWorkoutCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = F13A00062F6C100100B1A106 /* LockScreenWorkoutCard.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -83,6 +87,13 @@
 			remoteGlobalIDString = E7C41B012F4E500100A1D701;
 			remoteInfo = "No Game No Gain Watch App";
 		};
+		F13A00172F6C100100B1A117 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = DB8D4E982C5A21BF00F84C41 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = F13A00102F6C100100B1A110;
+			remoteInfo = "No Game No Gain Lock Screen";
+		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXCopyFilesBuildPhase section */
@@ -97,9 +108,24 @@
 			name = "Embed Watch Content";
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		F13A00162F6C100100B1A116 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				F13A00022F6C100100B1A102 /* No Game No Gain Lock Screen.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		A5F5C0DE2F4E560100B1F501 /* GoalProgress.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoalProgress.swift; sourceTree = "<group>"; };
+		A6F6C0DE2F4E561100C2B701 /* ChallengeCycle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChallengeCycle.swift; sourceTree = "<group>"; };
+		B1C4E8A12F6A100100D4E101 /* ActivityGoals.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActivityGoals.swift; sourceTree = "<group>"; };
+		B1C4E8A12F6A100100D4E103 /* ActivityDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActivityDetailView.swift; sourceTree = "<group>"; };
 		DB0469D32CD606EC0082CCF8 /* LevelRanks.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LevelRanks.swift; sourceTree = "<group>"; };
 		DB05B5E32CBA93DA001D6465 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
 		DB0938E62C98352700BC3505 /* Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Extension.swift; sourceTree = "<group>"; };
@@ -127,10 +153,6 @@
 		DB97BC052C75B85D007970CD /* WorkoutView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutView.swift; sourceTree = "<group>"; };
 		DBA0677D2CB97250001B76FD /* StopwatchView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StopwatchView.swift; sourceTree = "<group>"; };
 		DBA8624D2CC3D52B0052E651 /* UserAccount.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserAccount.swift; sourceTree = "<group>"; };
-		A5F5C0DE2F4E560100B1F501 /* GoalProgress.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoalProgress.swift; sourceTree = "<group>"; };
-		A6F6C0DE2F4E561100C2B701 /* ChallengeCycle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChallengeCycle.swift; sourceTree = "<group>"; };
-		B1C4E8A12F6A100100D4E101 /* ActivityGoals.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActivityGoals.swift; sourceTree = "<group>"; };
-		B1C4E8A12F6A100100D4E103 /* ActivityDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActivityDetailView.swift; sourceTree = "<group>"; };
 		DBAF8A7D2D292F7E00D5ED67 /* CircularProgressView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CircularProgressView.swift; sourceTree = "<group>"; };
 		DBCEE1AB2C9B15C400808BC0 /* WorkoutCreator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutCreator.swift; sourceTree = "<group>"; };
 		DBCEE1AD2C9B15FE00808BC0 /* WorkoutSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutSession.swift; sourceTree = "<group>"; };
@@ -139,8 +161,6 @@
 		DBD1E8272C9C221800D419C6 /* WorkoutHistory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutHistory.swift; sourceTree = "<group>"; };
 		DBD1E82C2C9C23E200D419C6 /* MyWorkoutsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MyWorkoutsView.swift; sourceTree = "<group>"; };
 		DBD1E82E2C9C284B00D419C6 /* CreateWorkoutView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CreateWorkoutView.swift; sourceTree = "<group>"; };
-		F10A7C012F6B110100A1C101 /* WorkoutTemplates.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutTemplates.swift; sourceTree = "<group>"; };
-		F10A7C012F6B110100A1C103 /* TemplateOnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TemplateOnboardingView.swift; sourceTree = "<group>"; };
 		DBD1E8302C9C285B00D419C6 /* CreateExerciseView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CreateExerciseView.swift; sourceTree = "<group>"; };
 		DBD4FE692D3F783F0082EECE /* LastWorkoutAndStatsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LastWorkoutAndStatsView.swift; sourceTree = "<group>"; };
 		DBD70C4A2D744D9E000955EC /* ExperienceSystem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExperienceSystem.swift; sourceTree = "<group>"; };
@@ -159,6 +179,12 @@
 		E7C41C212F4E530100A1D801 /* PhoneWorkoutSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneWorkoutSession.swift; sourceTree = "<group>"; };
 		E7C41D012F4E540100A1E001 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		E7C41E012F4E550100A1E101 /* WorkoutSummary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutSummary.swift; sourceTree = "<group>"; };
+		F10A7C012F6B110100A1C101 /* WorkoutTemplates.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutTemplates.swift; sourceTree = "<group>"; };
+		F10A7C012F6B110100A1C103 /* TemplateOnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TemplateOnboardingView.swift; sourceTree = "<group>"; };
+		F11A00012F6C100100B1B101 /* WatchSetLog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchSetLog.swift; sourceTree = "<group>"; };
+		F13A00012F6C100100B1A101 /* No Game No Gain Lock Screen.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = "No Game No Gain Lock Screen.appex"; sourceTree = BUILT_PRODUCTS_DIR; };
+		F13A00032F6C100100B1A103 /* WorkoutActivityAttributes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "No Game No Gain Lock Screen/WorkoutActivityAttributes.swift"; sourceTree = "<group>"; };
+		F13A00062F6C100100B1A106 /* LockScreenWorkoutCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LockScreenWorkoutCard.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -176,6 +202,13 @@
 			);
 			target = E7C41B012F4E500100A1D701 /* No Game No Gain Watch App */;
 		};
+		F13A00122F6C100100B1A112 /* PBXFileSystemSynchronizedBuildFileExceptionSet */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = F13A00102F6C100100B1A110 /* No Game No Gain Lock Screen */;
+		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -183,6 +216,7 @@
 		DB4352302D2E657600D1D64F /* NoGameNoGainUITests */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = NoGameNoGainUITests; sourceTree = "<group>"; };
 		DBFBD5B72D2C2869008ACC6C /* No Game No GainTests */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = "No Game No GainTests"; sourceTree = "<group>"; };
 		E7C41B072F4E500100A1D707 /* No Game No Gain Watch App */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (E7C41B0E2F4E500100A1D70E /* PBXFileSystemSynchronizedBuildFileExceptionSet */, ); explicitFileTypes = {}; explicitFolders = (); path = "No Game No Gain Watch App"; sourceTree = "<group>"; };
+		F13A00112F6C100100B1A111 /* No Game No Gain Lock Screen */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (F13A00122F6C100100B1A112 /* PBXFileSystemSynchronizedBuildFileExceptionSet */, ); explicitFileTypes = {}; explicitFolders = (); path = "No Game No Gain Lock Screen"; sourceTree = "<group>"; };
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -208,6 +242,13 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		E7C41B092F4E500100A1D709 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F13A00142F6C100100B1A114 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -256,6 +297,8 @@
 				DBFBD5B72D2C2869008ACC6C /* No Game No GainTests */,
 				DB4352302D2E657600D1D64F /* NoGameNoGainUITests */,
 				E7C41B072F4E500100A1D707 /* No Game No Gain Watch App */,
+				F13A00112F6C100100B1A111 /* No Game No Gain Lock Screen */,
+				F13A00032F6C100100B1A103 /* WorkoutActivityAttributes.swift */,
 				DB8D4EA12C5A21C000F84C41 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -267,6 +310,7 @@
 				DBFBD5B62D2C2869008ACC6C /* No Game No GainTests.xctest */,
 				DB43522F2D2E657600D1D64F /* NoGameNoGainUITests.xctest */,
 				E7C41B022F4E500100A1D702 /* No Game No Gain Watch App.app */,
+				F13A00012F6C100100B1A101 /* No Game No Gain Lock Screen.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -311,6 +355,8 @@
 				E7C41B112F4E510100A1D711 /* LiveWorkoutMirror.swift */,
 				E7C41C212F4E530100A1D801 /* PhoneWorkoutSession.swift */,
 				E7C41B152F4E520100A1D715 /* WorkoutWatchLink.swift */,
+				F11A00012F6C100100B1B101 /* WatchSetLog.swift */,
+				F13A00062F6C100100B1A106 /* LockScreenWorkoutCard.swift */,
 				E7C41B132F4E510100A1D713 /* WorkoutLiveMetricsView.swift */,
 				E7C41A002F4E4B0100A1C001 /* RestClockView.swift */,
 				DBAF8A7D2D292F7E00D5ED67 /* CircularProgressView.swift */,
@@ -384,11 +430,13 @@
 				DB8D4E9D2C5A21BF00F84C41 /* Frameworks */,
 				DB8D4E9E2C5A21BF00F84C41 /* Resources */,
 				E7C41B062F4E500100A1D706 /* Embed Watch Content */,
+				F13A00162F6C100100B1A116 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
 				E7C41B042F4E500100A1D704 /* PBXTargetDependency */,
+				F13A00182F6C100100B1A118 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				DB3ACD002D33DEBF00E624B6 /* History & Stats */,
@@ -443,6 +491,28 @@
 			productReference = E7C41B022F4E500100A1D702 /* No Game No Gain Watch App.app */;
 			productType = "com.apple.product-type.application";
 		};
+		F13A00102F6C100100B1A110 /* No Game No Gain Lock Screen */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F13A00192F6C100100B1A119 /* Build configuration list for PBXNativeTarget "No Game No Gain Lock Screen" */;
+			buildPhases = (
+				F13A00132F6C100100B1A113 /* Sources */,
+				F13A00142F6C100100B1A114 /* Frameworks */,
+				F13A00152F6C100100B1A115 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				F13A00112F6C100100B1A111 /* No Game No Gain Lock Screen */,
+			);
+			name = "No Game No Gain Lock Screen";
+			packageProductDependencies = (
+			);
+			productName = "No Game No Gain Lock Screen";
+			productReference = F13A00012F6C100100B1A101 /* No Game No Gain Lock Screen.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -467,6 +537,9 @@
 					E7C41B012F4E500100A1D701 = {
 						CreatedOnToolsVersion = 16.2;
 					};
+					F13A00102F6C100100B1A110 = {
+						CreatedOnToolsVersion = 16.2;
+					};
 				};
 			};
 			buildConfigurationList = DB8D4E9B2C5A21BF00F84C41 /* Build configuration list for PBXProject "No Game No Gain" */;
@@ -486,6 +559,7 @@
 				DBFBD5B52D2C2869008ACC6C /* No Game No GainTests */,
 				DB43522E2D2E657600D1D64F /* NoGameNoGainUITests */,
 				E7C41B012F4E500100A1D701 /* No Game No Gain Watch App */,
+				F13A00102F6C100100B1A110 /* No Game No Gain Lock Screen */,
 			);
 		};
 /* End PBXProject section */
@@ -515,6 +589,13 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		E7C41B0A2F4E500100A1D70A /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F13A00152F6C100100B1A115 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -566,6 +647,9 @@
 				E7C41B122F4E510100A1D712 /* LiveWorkoutMirror.swift in Sources */,
 				E7C41C222F4E530100A1D802 /* PhoneWorkoutSession.swift in Sources */,
 				E7C41B162F4E520100A1D716 /* WorkoutWatchLink.swift in Sources */,
+				F11A00022F6C100100B1B102 /* WatchSetLog.swift in Sources */,
+				F13A00072F6C100100B1A107 /* LockScreenWorkoutCard.swift in Sources */,
+				F13A00042F6C100100B1A104 /* WorkoutActivityAttributes.swift in Sources */,
 				E7C41B142F4E510100A1D714 /* WorkoutLiveMetricsView.swift in Sources */,
 				E7C41A012F4E4B0100A1C001 /* RestClockView.swift in Sources */,
 				DBCEE1AC2C9B15C400808BC0 /* WorkoutCreator.swift in Sources */,
@@ -601,6 +685,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		F13A00132F6C100100B1A113 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -618,6 +709,11 @@
 			isa = PBXTargetDependency;
 			target = E7C41B012F4E500100A1D701 /* No Game No Gain Watch App */;
 			targetProxy = E7C41B032F4E500100A1D703 /* PBXContainerItemProxy */;
+		};
+		F13A00182F6C100100B1A118 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = F13A00102F6C100100B1A110 /* No Game No Gain Lock Screen */;
+			targetProxy = F13A00172F6C100100B1A117 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -791,6 +887,7 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_NSHealthShareUsageDescription = "Your Health data will be shown in app";
 				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "Your training data will be saved in Apple Health.";
+				INFOPLIST_KEY_NSSupportsLiveActivities = YES;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UIBackgroundModes = "workout-processing";
@@ -825,6 +922,7 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_NSHealthShareUsageDescription = "Your Health data will be shown in app";
 				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "Your training data will be saved in Apple Health.";
+				INFOPLIST_KEY_NSSupportsLiveActivities = YES;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UIBackgroundModes = "workout-processing";
@@ -943,6 +1041,58 @@
 			};
 			name = Release;
 		};
+		F13A001A2F6C100100B1A11A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = FC3RG2JLGW;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "No Game No Gain Lock Screen/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Lock Screen";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.6;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "Boost.No-Game-No-Gain.LockScreen";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		F13A001B2F6C100100B1A11B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = FC3RG2JLGW;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "No Game No Gain Lock Screen/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Lock Screen";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.6;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "Boost.No-Game-No-Gain.LockScreen";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -987,6 +1137,15 @@
 			buildConfigurations = (
 				E7C41B0C2F4E500100A1D70C /* Debug */,
 				E7C41B0D2F4E500100A1D70D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		F13A00192F6C100100B1A119 /* Build configuration list for PBXNativeTarget "No Game No Gain Lock Screen" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F13A001A2F6C100100B1A11A /* Debug */,
+				F13A001B2F6C100100B1A11B /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

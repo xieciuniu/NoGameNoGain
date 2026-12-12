@@ -18,7 +18,7 @@ struct SelectWorkoutView: View {
     
     var body: some View {
         VStack{
-            if workouts.isEmpty {
+            if listedWorkouts.isEmpty {
                 VStack(alignment: .leading, spacing: 8) {
                     Text("You have no workouts yet.")
                         .padding(.horizontal)
@@ -34,7 +34,7 @@ struct SelectWorkoutView: View {
                 }
             } else {
                 List {
-                    ForEach(workouts) { workout in
+                    ForEach(listedWorkouts) { workout in
                         Button(action: {
                             if !workout.exercises.isEmpty {
                                 selectedWorkout(workout)
@@ -68,6 +68,10 @@ struct SelectWorkoutView: View {
         .navigationBarBackButtonHidden(true)
     }
     
+    private var listedWorkouts: [Workout] {
+        WorkoutLink.listed(workouts)
+    }
+
     func selectedWorkout(_ workout: Workout) {
         coordinator.start(workout: workout, in: modelContext)
     }

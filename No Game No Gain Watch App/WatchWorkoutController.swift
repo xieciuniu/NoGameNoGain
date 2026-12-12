@@ -9,6 +9,22 @@ import Foundation
 import HealthKit
 import Observation
 
+struct WatchPlannedSetDisplay: Equatable {
+    var exerciseName: String
+    var weight: Double
+    var reps: Int
+    var setNumber: Int
+    var weightUnset: Bool
+
+    var weightLabel: String {
+        if weightUnset { return "No weight yet" }
+        if weight.rounded() == weight {
+            return "\(Int(weight)) kg"
+        }
+        return "\(weight) kg"
+    }
+}
+
 struct LiveWorkoutMetricsMessage: Codable {
     var heartRateBPM: Double?
     var averageHeartRateBPM: Double?
@@ -44,6 +60,8 @@ final class WatchWorkoutController: NSObject, HKWorkoutSessionDelegate, HKLiveWo
     private var phoneRestDate: Date?
     private var phoneRestRunning = false
     private(set) var restTarget: TimeInterval = 0
+    private(set) var plannedSet: WatchPlannedSetDisplay?
+    private(set) var isAskingToConfirmSet = false
     private var phoneWorkoutID: String?
     private var phoneCommandSeq = 0
     private var phoneRequestsEnd = false
@@ -376,6 +394,54 @@ final class WatchWorkoutController: NSObject, HKWorkoutSessionDelegate, HKLiveWo
         return source
     }
 
+    /// Opens the confirm prompt. This does not log a set.
+    func askToConfirmSet() {
+        guard plannedSet != nil else { return }
+        isAskingToConfirmSet = true
+    }
+
+    func cancelSetConfirm() {
+        isAskingToConfirmSet = false
+    }
+
+    /// Sends one confirm for the set on screen. The phone logs it.
+    func confirmPlannedSet() {
+        guard isAskingToConfirmSet, let plannedSet, let phoneWorkoutID else { return }
+        isAskingToConfirmSet = false
+        phoneLink.sendSetConfirm(
+            workoutID: phoneWorkoutID,
+            request: [
+                "req": UUID().uuidString,
+                "ex": plannedSet.exerciseName,
+                "wt": plannedSet.weight,
+                "reps": plannedSet.reps,
+                "set": plannedSet.setNumber,
+                "unset": plannedSet.weightUnset
+            ]
+        )
+    }
+
+    private func applyPlannedSet(_ message: [String: Any]) {
+        guard let name = message["ex"] as? String, !name.isEmpty,
+              let reps = Self.intValue(message["reps"]),
+              let setNumber = Self.intValue(message["set"]) else {
+            plannedSet = nil
+            isAskingToConfirmSet = false
+            return
+        }
+        let next = WatchPlannedSetDisplay(
+            exerciseName: name,
+            weight: Self.doubleValue(message["wt"]) ?? 0,
+            reps: reps,
+            setNumber: setNumber,
+            weightUnset: Self.boolValue(message["unset"])
+        )
+        if next.exerciseName != plannedSet?.exerciseName || next.setNumber != plannedSet?.setNumber {
+            isAskingToConfirmSet = false
+        }
+        plannedSet = next
+    }
+
     /// The phone clock is the timer. Pause and end from that clock apply to this Health session.
     func applyPhone(_ message: [String: Any]) {
         guard (message["kind"] as? String) == "clock" else { return }
@@ -390,6 +456,8 @@ final class WatchWorkoutController: NSObject, HKWorkoutSessionDelegate, HKLiveWo
             // Forget the previous workout's last sample so the relay does not publish it under this id.
             // A session that is still collecting sends the next sensor callback as usual.
             clearLiveMetrics()
+            plannedSet = nil
+            isAskingToConfirmSet = false
             if session == nil || session?.state == .ended || session?.state == .stopped {
                 acceptsLiveSamples = false
             }
@@ -414,9 +482,12 @@ final class WatchWorkoutController: NSObject, HKWorkoutSessionDelegate, HKLiveWo
             restTarget = max(0, target)
         }
         if ended {
+            plannedSet = nil
+            isAskingToConfirmSet = false
             endFromPhone()
             return
         }
+        applyPlannedSet(message)
         isSessionActive = true
         if hasLiveSession {
             syncHealthSession(running: running)

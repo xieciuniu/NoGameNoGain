@@ -9,31 +9,69 @@ import SwiftUI
 
 struct WatchWorkoutView: View {
     let controller: WatchWorkoutController
+    @Environment(\.scenePhase) private var scenePhase
 
     var body: some View {
-        VStack(spacing: 8) {
-            if controller.isSessionActive {
-                restClock
-                Text(controller.restTargetLabel)
+        ScrollView {
+            VStack(spacing: 8) {
+                if controller.isSessionActive {
+                    plannedSet
+                    restClock
+                    Text(controller.restTargetLabel)
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                        .accessibilityLabel(controller.restTargetAccessibility)
+                } else {
+                    Text("Waiting for workout")
+                        .font(.footnote)
+                        .multilineTextAlignment(.center)
+                }
+                Text(heartRateText)
+                    .font(.title3)
+                    .accessibilityLabel(heartRateAccessibility)
+                Text(heartRateSummary)
+                    .font(.caption)
+                    .accessibilityLabel(heartRateSummaryAccessibility)
+                Text(energyText)
                     .font(.footnote)
-                    .foregroundStyle(.secondary)
-                    .accessibilityLabel(controller.restTargetAccessibility)
-            } else {
-                Text("Waiting for workout")
+                    .accessibilityLabel(energyAccessibility)
+            }
+            .padding()
+        }
+        .onChange(of: scenePhase) { _, phase in
+            if phase != .active {
+                controller.cancelSetConfirm()
+            }
+        }
+    }
+
+    @ViewBuilder
+    private var plannedSet: some View {
+        if let plan = controller.plannedSet {
+            Text(plan.exerciseName)
+                .font(.headline)
+                .multilineTextAlignment(.center)
+            Text(plan.weightLabel)
+                .font(.body)
+            Text("\(plan.reps) reps · set \(plan.setNumber)")
+                .font(.footnote)
+                .foregroundStyle(.secondary)
+            if controller.isAskingToConfirmSet {
+                Text("Mark this set done?")
                     .font(.footnote)
                     .multilineTextAlignment(.center)
+                Button("Confirm") {
+                    controller.confirmPlannedSet()
+                }
+                Button("Cancel") {
+                    controller.cancelSetConfirm()
+                }
+            } else {
+                Button("Mark set done") {
+                    controller.askToConfirmSet()
+                }
             }
-            Text(heartRateText)
-                .font(.title3)
-                .accessibilityLabel(heartRateAccessibility)
-            Text(heartRateSummary)
-                .font(.caption)
-                .accessibilityLabel(heartRateSummaryAccessibility)
-            Text(energyText)
-                .font(.footnote)
-                .accessibilityLabel(energyAccessibility)
         }
-        .padding()
     }
 
     private var restClock: some View {

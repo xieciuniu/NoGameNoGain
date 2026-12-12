@@ -31,7 +31,7 @@ struct EffortLevel: Identifiable, Equatable {
 
     static func lastEffort(in sessions: [WorkoutSession], workoutName: String) -> Int? {
         sessions
-            .filter { $0.endTime != nil && $0.effort != nil && $0.workout.name == workoutName }
+            .filter { $0.endTime != nil && $0.effort != nil && $0.title == workoutName }
             .max { ($0.endTime ?? .distantPast) < ($1.endTime ?? .distantPast) }?
             .effort
     }
@@ -65,7 +65,7 @@ struct WorkoutEndPreview: Equatable {
         let changes = WorkoutCompletion().progressionChanges(for: session)
         let lines = changes.isEmpty ? ["The plan did not change."] : changes.map(\.line)
         return WorkoutEndPreview(
-            workoutName: session.workout.name,
+            workoutName: session.title,
             duration: duration,
             exerciseNames: session.workout.exercises.map(\.name),
             doneCount: session.doneSets.filter(\.isDone).count,

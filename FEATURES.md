@@ -291,13 +291,14 @@ Do not add more plans, a multi-day generator, or a second questionnaire in this 
 
 ### F11. Mark a set done from the Watch
 
-**Status:** not started
+**Status:** done
 **Scope:** Medium (1–2 days)
 **Depends on:** F3
-**Session:**
-**Report:**
+**Session:** The Watch shows the phone's current exercise, weight, reps, and set number, including "No weight yet". Mark set done only asks. Confirm logs one done set through WorkoutCompletion.logSet. Cancel, covering the Watch, or a changed set logs nothing. The same request cannot log a second set. The phone then shows the next set, or the next exercise when this one is finished. The Watch still has no End button.
+**Report:** WatchSetLogTests passed on the iPhone 17 simulator. Confirm logged one squat set and moved to bench. The same request did not log again. Cancel and leaving the prompt made no request. A no-weight plan reads "No weight yet". Health start, pause, and save were left as they are.
 **Log:**
-- (none yet)
+- 2026-12-05 — in progress — The Watch will show the planned set and log it on the phone only after Confirm.
+- 2026-12-05 — done — The Watch asks before logging a set, and Confirm logs that one set on the phone.
 
 The phone still owns the session and the set log. The Watch asks the phone to log the current set. If `UPGRADE.md` W7 is not `done`, mark this task `blocked` and stop. Do not finish the Watch Health session here.
 
@@ -337,13 +338,14 @@ Show the session heart rate the way Apple Workout does: the current rate, the av
 
 ### F13. Optional Lock Screen workout card
 
-**Status:** not started
+**Status:** done
 **Scope:** Medium (1–2 days)
 **Depends on:** F2
-**Session:**
-**Report:**
+**Session:** One Lock Screen Live Activity shows the workout clock, the exercise, the weight, and the reps. It is off until the user turns on the switch in Settings or on the workout screen. Both switches store the same value. Pause freezes the clock. End, or turning the switch off, removes the card. No open workout means no card.
+**Report:** LockScreenWorkoutCardTests passed on the iPhone 17 simulator. The switch defaults off. A running card times from now minus the elapsed workout, and a paused card keeps 1:00:00. "No weight yet" is the empty-weight label. The widget extension is in the project and the scheme. A locked phone was not looked at in this run.
 **Log:**
-- (none yet)
+- 2026-12-05 — in progress — An optional Lock Screen card will follow the open workout clock, exercise, weight, and reps.
+- 2026-12-05 — done — The Lock Screen card is off until the user turns it on, and it follows the open workout.
 
 Add one iPhone Lock Screen card for the open workout, as a Live Activity. It shows the workout elapsed time, the current exercise name, the planned weight, and the reps to do. The elapsed time uses the workout clock, so pause freezes it. It is not the rest clock.
 

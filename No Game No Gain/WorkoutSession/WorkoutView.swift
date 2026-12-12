@@ -19,6 +19,7 @@ struct WorkoutView: View {
     @State private var summaryEffort = 5
 
     @Environment(WorkoutCoordinator.self) private var coordinator
+    @AppStorage(LockScreenWorkoutCard.storageKey) private var lockScreenCard = false
 
     private var stopwatch: Stopwatch {
         coordinator.stopwatch
@@ -26,6 +27,16 @@ struct WorkoutView: View {
     
     init(workoutSession: WorkoutSession, notifications: WorkoutNotificationManager) {
         _viewModel = StateObject(wrappedValue: WorkoutViewModel(workoutSession: workoutSession, notifications: notifications))
+    }
+
+    private func publishWatchPlan() {
+        coordinator.confirmWatchSet = { request in
+            let next = viewModel.confirmPlannedSetFromWatch(request)
+            coordinator.setWatchRestTarget(viewModel.restTime)
+            coordinator.noteWatchPlan(next)
+            return next
+        }
+        coordinator.noteWatchPlan(viewModel.watchPlan())
     }
 
     private func confirmSummary() {
@@ -49,7 +60,12 @@ struct WorkoutView: View {
                     ZStack {
                         
                         VStack{
-                            Text(viewModel.workoutSession.workout.name)
+                            Text(viewModel.workoutSession.title)
+                            Toggle("Lock Screen", isOn: $lockScreenCard)
+                                .font(.footnote)
+                                .onChange(of: lockScreenCard) {
+                                    coordinator.refreshLockScreen()
+                                }
                             Text(stopwatch.formattedTime)
                                 .font(.title2)
                             if coordinator.hasTrackingDevice {
@@ -125,6 +141,7 @@ struct WorkoutView: View {
                             stopwatch.startFormattedTimeMS()
                             stopwatch.startFormattedTime()
                             coordinator.keepWatchClockSynced()
+                            publishWatchPlan()
                             print("failed")
                             
                         }) {
@@ -147,6 +164,7 @@ struct WorkoutView: View {
                             stopwatch.startFormattedTimeMS()
                             stopwatch.startFormattedTime()
                             coordinator.keepWatchClockSynced()
+                            publishWatchPlan()
                             print("done")
                         }) {
                             Circle()
@@ -242,6 +260,7 @@ struct WorkoutView: View {
                             print("previous")
                             viewModel.previousExercise(elapsedTime: stopwatch.timeElapsedMSMs)
                             coordinator.setWatchRestTarget(viewModel.restTime)
+                            publishWatchPlan()
                         }) {
                             Text("Previous Exercise")
                                 .font(.subheadline)
@@ -316,6 +335,7 @@ struct WorkoutView: View {
                         Button(action: {
                             viewModel.nextExercise(elapsedTime: stopwatch.timeElapsedMSMs)
                             coordinator.setWatchRestTarget(viewModel.restTime)
+                            publishWatchPlan()
                         }) {
                             Text("Next Exercise")
                                 .font(.subheadline)
@@ -332,6 +352,7 @@ struct WorkoutView: View {
                         viewModel.setWeightRepsSet()
                         coordinator.keepWatchClockSynced()
                         coordinator.setWatchRestTarget(viewModel.restTime)
+                        publishWatchPlan()
                     }
                     Spacer()
                 }

@@ -55,7 +55,7 @@ struct LastWorkoutAndStatsView: View {
                 .padding(.bottom, 2)
                 
                 if let lastWorkout = lastSession {
-                    Text(lastWorkout.workout.name)
+                    Text(lastWorkout.title)
                         .font(.title3)
                         .bold()
                     
@@ -63,7 +63,7 @@ struct LastWorkoutAndStatsView: View {
                         .font(.caption)
                         .foregroundStyle(.secondary)
                     
-                    Text("\(lastWorkout.workout.exercises.count) exercises • \(lastWorkout.doneSets.count) sets")
+                    Text("\(lastWorkout.displayExerciseCount) exercises • \(lastWorkout.doneSets.count) sets")
                         .font(.caption)
                         .foregroundStyle(.secondary)
                     

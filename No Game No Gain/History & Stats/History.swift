@@ -12,7 +12,7 @@ struct History: View {
     var body: some View {
         Form {
             ForEach(endedSession.sorted(by: { $0.startTime > $1.startTime })) { session in
-                Section (header: Text("\(session.workout.name) - \(session.startTime.formatted())")) {
+                Section (header: Text("\(session.title) - \(session.startTime.formatted())")) {
                     
                     HistorySets(session: session)
                 }

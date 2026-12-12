@@ -108,7 +108,7 @@ struct WorkoutHistoryView: View {
 
     private func historyInputs() -> [HistorySession] {
         workoutSessions.map {
-            HistorySession(workoutName: $0.workout.name, endTime: $0.endTime)
+            HistorySession(workoutName: $0.title, endTime: $0.endTime)
         }
     }
 
@@ -127,7 +127,7 @@ struct WorkoutHistoryView: View {
         workoutSessions.filter { session in
             let match = HistoryFilter.filtered(
                 sessions: [
-                    HistorySession(workoutName: session.workout.name, endTime: session.endTime)
+                    HistorySession(workoutName: session.title, endTime: session.endTime)
                 ],
                 name: selectedName,
                 range: selectedRange,
@@ -179,7 +179,7 @@ struct WorkoutSessionCard: View {
         VStack(spacing: 0) {
             // Session Header
             VStack(alignment: .leading, spacing: 4) {
-                Text(session.workout.name + " | " + formatDate(session.startTime))
+                Text(session.title + " | " + formatDate(session.startTime))
                     .font(.title3)
                     .bold()
                 Text(formatDuration(session.duration))

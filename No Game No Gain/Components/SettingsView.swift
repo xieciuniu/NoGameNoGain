@@ -9,6 +9,7 @@ struct SettingsView: View {
     @State private var account: UserAccount
     @State private var name: String
     @State private var experienceDraft: Int
+    @AppStorage(LockScreenWorkoutCard.storageKey) private var lockScreenCard = false
 
     init() {
         let account = loadUserAccountFromFile() ?? UserAccount()
@@ -26,6 +27,9 @@ struct SettingsView: View {
                     }
             }
             NotificationSettingsView()
+            Section("Workout") {
+                Toggle("Lock Screen workout card", isOn: $lockScreenCard)
+            }
             #if DEBUG
             Section("Development") {
                 Text("Stored experience \(Int(account.exp.rounded()))")

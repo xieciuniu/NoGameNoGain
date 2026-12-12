@@ -86,9 +86,12 @@ class Workout: Hashable {
     var id = UUID()
     var name: String
     var exercises: [Exercise]
+    /// Stand-in row for sessions whose workout was deleted. Hidden from workout lists.
+    var isPlaceholder: Bool = false
     
     init(name: String, exercise: [Exercise]) {
         self.name = name
         self.exercises = exercise
+        self.isPlaceholder = false
     }
 }

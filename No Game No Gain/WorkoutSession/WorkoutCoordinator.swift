@@ -17,6 +17,11 @@ final class WorkoutCoordinator {
     private let healthRecorder: WorkoutHealthRecorder
     private let watchLink = WorkoutWatchLink()
     private var restTarget: TimeInterval = 0
+    private var watchPlan: WatchPlannedSet?
+    private var lockPlan: WatchPlannedSet?
+    /// The workout screen installs this. A Watch confirm logs through it and nowhere else.
+    @ObservationIgnored
+    var confirmWatchSet: ((WatchSetRequest) -> WatchPlannedSet?)?
     private(set) var heartRateBPM: Double?
     private(set) var averageHeartRateBPM: Double?
     private(set) var maximumHeartRateBPM: Double?
@@ -87,6 +92,36 @@ final class WorkoutCoordinator {
                 self.restTarget
             )
         }
+        watchLink.onConfirm = { [weak self] message in
+            self?.applyWatchConfirm(message)
+        }
+    }
+
+    /// Publishes the set the Watch shows, and the same set on the Lock Screen when that card is on.
+    func noteWatchPlan(_ plan: WatchPlannedSet?) {
+        watchPlan = plan
+        watchLink.setPlan(plan)
+        if let plan {
+            lockPlan = plan
+        }
+        watchLink.publishNow()
+        refreshLockScreen()
+    }
+
+    func applyWatchConfirm(_ message: [String: Any]) {
+        guard let request = WatchSetLog.request(from: message) else { return }
+        guard let next = confirmWatchSet?(request) else { return }
+        noteWatchPlan(next)
+    }
+
+    func refreshLockScreen() {
+        LockScreenWorkoutCard.sync(
+            enabled: LockScreenWorkoutCard.isEnabled(),
+            plan: lockPlan,
+            elapsed: stopwatch.workoutElapsed,
+            running: stopwatch.isRunning,
+            now: stopwatch.currentDate()
+        )
     }
 
     /// The Watch shows this exercise's rest setting under the time since the last set.
@@ -100,6 +135,7 @@ final class WorkoutCoordinator {
         notifications.userDidAct()
         healthRecorder.pauseCompanion()
         watchLink.publishNow()
+        refreshLockScreen()
     }
 
     func resume() {
@@ -107,6 +143,7 @@ final class WorkoutCoordinator {
         notifications.userDidAct()
         healthRecorder.resumeCompanion()
         watchLink.publishNow()
+        refreshLockScreen()
     }
 
     /// Attaches a Watch session recovered at launch when an open workout is still on the phone.
@@ -124,7 +161,11 @@ final class WorkoutCoordinator {
         // A second tap must not rewrite duration after the clock is cleared.
         guard session.endTime == nil else { return }
         let duration = stopwatch.workoutElapsed
+        watchPlan = nil
+        lockPlan = nil
+        watchLink.setPlan(nil)
         watchLink.end(elapsed: duration)
+        LockScreenWorkoutCard.endAll()
         completion.finish(session: session, account: account, duration: duration)
         session.endTime = stopwatch.currentDate()
         session.duration = duration

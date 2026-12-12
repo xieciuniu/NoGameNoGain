@@ -21,6 +21,20 @@
                ReferencedContainer = "container:No Game No Gain.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
+         <BuildActionEntry
+            buildForTesting = "YES"
+            buildForRunning = "YES"
+            buildForProfiling = "YES"
+            buildForArchiving = "YES"
+            buildForAnalyzing = "YES">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "F13A00102F6C100100B1A110"
+               BuildableName = "No Game No Gain Lock Screen.appex"
+               BlueprintName = "No Game No Gain Lock Screen"
+               ReferencedContainer = "container:No Game No Gain.xcodeproj">
+            </BuildableReference>
+         </BuildActionEntry>
       </BuildActionEntries>
    </BuildAction>
    <TestAction

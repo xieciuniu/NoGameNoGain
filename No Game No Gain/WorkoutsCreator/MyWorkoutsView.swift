@@ -36,7 +36,7 @@ struct MyWorkoutsView: View {
                 
                 List {
                     Section {
-                        ForEach(workouts) { workout in
+                        ForEach(listedWorkouts) { workout in
                             Button(action: { path.append(workout)}) {
                                 Text(workout.name)
                                     .foregroundStyle(.white)
@@ -45,8 +45,7 @@ struct MyWorkoutsView: View {
                         }
                         .onDelete { offsets in
                             for index in offsets {
-                                let workoutToRemove = workouts[index]
-                                modelContext.delete(workoutToRemove)
+                                WorkoutLink.delete(listedWorkouts[index], in: modelContext)
                             }
                         }
                     } header: {
@@ -114,6 +113,10 @@ struct MyWorkoutsView: View {
         .preferredColorScheme(.dark)
     }
     
+    private var listedWorkouts: [Workout] {
+        WorkoutLink.listed(workouts)
+    }
+
     func addWorkout() {
         let newWorkout = Workout(name: "New Workout", exercise: [])
         modelContext.insert(newWorkout)

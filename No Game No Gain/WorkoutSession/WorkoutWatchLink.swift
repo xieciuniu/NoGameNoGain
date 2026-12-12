@@ -40,8 +40,10 @@ enum WatchLinkMetrics {
 @MainActor
 final class WorkoutWatchLink: NSObject, WCSessionDelegate {
     var onMetrics: ((WorkoutLiveMetrics) -> Void)?
+    var onConfirm: (([String: Any]) -> Void)?
 
     private var workoutID = UUID()
+    private var plan: WatchPlannedSet?
     private var sequence = 0
     private var ended = false
     private var didQueueEndTransfer = false
@@ -78,6 +80,10 @@ final class WorkoutWatchLink: NSObject, WCSessionDelegate {
                 publishNow()
             }
         }
+    }
+
+    func setPlan(_ plan: WatchPlannedSet?) {
+        self.plan = plan
     }
 
     func publishNow() {
@@ -150,6 +156,13 @@ final class WorkoutWatchLink: NSObject, WCSessionDelegate {
     }
 
     nonisolated func session(_ session: WCSession, didReceiveMessage message: [String: Any]) {
+        if (message["kind"] as? String) == "confirmSet" {
+            let message = message
+            Task { @MainActor in
+                self.onConfirm?(message)
+            }
+            return
+        }
         deliverMetrics(message)
     }
 
@@ -202,6 +215,13 @@ final class WorkoutWatchLink: NSObject, WCSessionDelegate {
             "restSet": restTarget,
             "ended": ended
         ]
+        if let plan {
+            latest?["ex"] = plan.exerciseName
+            latest?["wt"] = plan.weight
+            latest?["reps"] = plan.reps
+            latest?["set"] = plan.setNumber
+            latest?["unset"] = plan.weightUnset
+        }
         flush()
     }
 
